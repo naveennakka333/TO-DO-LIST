@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naveen</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    input {
+      padding: 8px;
+      font-size: 16px;
+      width: 250px;
+    }
+
+    button {
+      margin-left: 5px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    ul {
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      margin-top: 10px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ccc;
+      padding: 8px;
+      border-radius: 5px;
+    }
+
+    li span {
+      flex-grow: 1;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1><b><i>📝 To-Do List....</i></b></h1>
+  <input type="text" placeholder="Add a task">
+  <button onclick="addTask()">Add</button>
+
+  <!-- ✅ Properly structured list -->
+  <ul id="taskList"></ul>
+
+  <script>
+    const ul = document.querySelector("#taskList");
+
+    function addTask() {
+      const inp = document.querySelector("input");
+      const taskText = inp.value.trim();
+
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      span.innerText = taskText;
+
+      const btnUpdate = document.createElement("button");
+      btnUpdate.innerText = "Update";
+      btnUpdate.addEventListener("click", () => {
+        const newTask = prompt("Enter the updated task:", span.innerText);
+        if (newTask !== null && newTask.trim() !== "") {
+          span.innerText = newTask;
+        }
+      });
+
+      const btnDelete = document.createElement("button");
+      btnDelete.innerText = "Delete";
+      btnDelete.addEventListener("click", () => {
+        li.remove();
+      });
+
+      li.append(span, btnUpdate, btnDelete);
+      ul.append(li);
+
+      inp.value = ""; 
+    }
+  </script>
+</body>
+
+</html>
